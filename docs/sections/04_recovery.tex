@@ -1,0 +1,33 @@
+\section{Does the analysis recover the truth?}\label{sec:recovery}
+% Code: src/analysis/**, src/polymer/**   Check: ground_truth_recovery
+
+\subsection{Analysis}
+A microscope does not report true positions: each locus is blurred by a
+localization error $\sigma$ per coordinate. For two loci $s$ bonds apart this
+adds a constant to the measured mean-squared distance,
+\begin{equation}
+\langle R^2_\text{meas}(s)\rangle = b^2 s + 6\sigma^2 ,
+\end{equation}
+so a straight-line fit returns the bond length $b$ from the slope and $\sigma$
+from the intercept.
+
+\subsection{Validation}\label{sec:recovery-validation}
+We simulated \GroundTruthRecoveryCases{} cases with different known $b$
+(\GroundTruthRecoveryChains{} chains of $N=\GroundTruthRecoveryN$ each), blurred
+every position with $\sigma=\GroundTruthRecoverySigma$, and ran the analysis on
+the blurred data only (Fig.~\ref{fig:recovery}).
+
+\begin{figure}[h]
+\centering
+\IfFileExists{figures/ground_truth_recovery.pdf}{\includegraphics[width=\linewidth]{ground_truth_recovery}}{\fbox{figure not yet generated}}
+\caption{Recovered versus true parameters. \textbf{Left:} bond length; error
+bars are two bootstrap standard deviations. \textbf{Right:} localization error.
+Largest relative error: \GroundTruthRecoveryMaxErrB\% in $b$ and
+\GroundTruthRecoveryMaxErrSigma\% in $\sigma$ (tolerance
+\GroundTruthRecoveryTol\%). Result: \GroundTruthRecoveryStatus.}
+\label{fig:recovery}
+\end{figure}
+
+\why{This is the test the whole pipeline exists for. A component can be
+individually correct and the analysis can still be biased; only feeding it data
+with a known answer shows whether the number it reports can be believed.}

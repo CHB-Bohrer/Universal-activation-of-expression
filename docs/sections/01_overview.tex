@@ -1,0 +1,12 @@
+\section{Overview}\label{sec:overview}
+% Purpose: what question the software answers and why it exists. 1--2 paragraphs.
+
+The pipeline simulates live-cell chromatin imaging experiments end to end so
+that the analysis used on real data can be tested against a known ground truth.
+Loci positions come from coarse-grained polymer simulations; these are rendered
+into synthetic microscopy movies, which are then passed through the same
+tracking and analysis steps as experimental data.
+
+\why{An analysis pipeline can only be trusted if it recovers parameters we put
+in. Simulating the full experiment, not just the polymer, tests every step that
+touches the data.}

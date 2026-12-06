@@ -1,0 +1,16 @@
+\section{Design decisions}\label{app:decisions}
+% Append-only. Newest last. Never delete a record: if reversed, add a new one
+% that says "Supersedes D00x".
+
+\decision{D001}{2026-11-27}{Documentation lives in the repo as modular LaTeX}
+{The internal-design document is a LaTeX paper in \texttt{docs/}, one file per
+module, mapped to code by \texttt{docmap.yaml}.}
+{Keeps the explanation versioned with the code it describes; a change to one
+module touches one file, so updates are small and cheap.}
+{A single monolithic document (every update rereads everything); a wiki (drifts
+from the code).}
+
+\decision{D002}{2026-11-27}{Validation numbers are generated, never typed}
+{Each check writes \texttt{docs/generated/<check>.tex} macros and a figure.}
+{Numbers in the paper can never disagree with the code that produced them.}
+{Pasting results by hand.}

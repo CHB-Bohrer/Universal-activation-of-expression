@@ -1,0 +1,13 @@
+% One-glance status table. Add a row per check; the values fill themselves in.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llll}
+\toprule
+Check & Result & Commit & Date \\
+\midrule
+Polymer scaling (\S\ref{sec:polymer-validation}) & \PolymerScalingStatus & \texttt{\PolymerScalingCommit} & \PolymerScalingDate \\
+Ground-truth recovery (\S\ref{sec:recovery-validation}) & \GroundTruthRecoveryStatus & \texttt{\GroundTruthRecoveryCommit} & \GroundTruthRecoveryDate \\
+\bottomrule
+\end{tabular}
+\caption{Validation status at the documented commit.}
+\end{table}

@@ -1,2 +1,27 @@
 ﻿data/
 
+__pycache__/
+# large files live in Dropbox, never in git (see local_paths.yaml)
+data/
+results_raw/
+local_paths.yaml
+*.h5
+*.hdf5
+*.tif
+*.tiff
+*.nd2
+*.czi
+*.dcd
+*.npy
+*.npz
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.bbl
+docs/*.blg
+docs/*.fls
+docs/*.fdb_latexmk
+docs/main.pdf
+docs/generated/build_info.tex
+tutorials/.cache/
+tutorials/out/

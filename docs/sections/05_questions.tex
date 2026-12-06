@@ -1,0 +1,30 @@
+\section{Research questions}\label{sec:questions}
+% RESEARCH VARIANT. One subsection per question, in the order the research went,
+% so reading top to bottom shows where the work has led. Each question is a module
+% in docmap.yaml whose `code` globs are its evidence (analysis scripts, notebooks,
+% result files). Structure of every entry:
+%   \question{ID}{question}{status}{current answer}
+%   Motivation  - why we asked, and which earlier question led here
+%   Evidence    - figures/numbers from validation checks or analysis (generated macros)
+%   Interpretation - what it means, caveats, what would change our mind
+%   \nextstep[auto|ask]{...}
+% Never delete a question that was refuted or parked: the path matters.
+
+\question{Q1}{Does the polymer model reproduce ideal-chain statistics?}{supported}
+{Yes: both scaling exponents match theory within tolerance.}
+
+\textbf{Motivation.} Every downstream distance measurement inherits the
+statistics of the chain model, so this must hold before anything else is asked.
+
+\textbf{Evidence.} Fitted $\nu=\PolymerScalingNu$ and $\alpha=\PolymerScalingAlpha$
+(Fig.~\ref{fig:polymer-scaling}); check \PolymerScalingStatus{} at commit
+\texttt{\PolymerScalingCommit}.
+
+\textbf{Interpretation.} The contact exponent is slightly below $3/2$ because the
+fit includes separations where the cutoff is not yet small compared with the
+coil size; it converges for larger $s$.
+
+\nextstep[auto]{Add a mean-squared-displacement check ($\mathrm{MSD}\sim t^{1/2}$,
+Rouse) once the model has dynamics.}
+\nextstep[ask]{Choose the regime for the production model: ideal, self-avoiding
+($\nu\approx0.588$), or crumpled globule.}

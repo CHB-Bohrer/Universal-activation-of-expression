@@ -1,0 +1,20 @@
+\section{Architecture}\label{sec:architecture}
+% Purpose: the map of the code. What each package does, what flows between them.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lp{0.62\linewidth}}
+\toprule
+Package & Role \\
+\midrule
+\texttt{src/polymer} & Generates chain conformations (Section~\ref{sec:polymer}). \\
+\texttt{src/analysis} & Estimates parameters from (simulated) measurements (Section~\ref{sec:recovery}). \\
+\texttt{validation/} & Checks that regenerate the figures and numbers in this document. \\
+\texttt{tools/} & Documentation upkeep (\texttt{docs\_impacted.py}). \\
+\bottomrule
+\end{tabular}
+\caption{Repository layout.}
+\end{table}
+
+Data flow: \texttt{polymer} $\rightarrow$ conformations $(n_\text{chains}, N, 3)$
+$\rightarrow$ downstream rendering and analysis.

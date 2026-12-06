@@ -1,0 +1,50 @@
+# A tutorial is just this text file. Edit a scene and only that scene is re-rendered.
+title: "How the polymer model is validated"
+covers: [polymer_model]          # modules in docmap.yaml; a change there marks this tutorial stale
+# voice: en-US-AndrewMultilingualNeural   # any edge-tts voice; or backend: kokoro
+scenes:
+  - title: "What this tutorial covers"
+    say: >
+      This short tutorial explains how the polymer model in this project works,
+      and how we check that it behaves the way polymer physics says it should.
+    bullets:
+      - "What the model is"
+      - "The code that generates a chain"
+      - "The scaling test, and how to read its figure"
+      - "How to re-run the test yourself"
+
+  - title: "The model: a freely jointed chain"
+    say: >
+      The model is a freely jointed chain. Each bond has the same length and
+      points in a random direction, independent of every other bond. Adding the
+      bonds up, one after another, gives the position of each monomer.
+    code: {file: src/polymer/chain.py, lines: [10, 15]}
+
+  - title: "What a correct chain must do"
+    say: >
+      For an ideal chain, theory makes two predictions. The mean squared
+      distance between two monomers grows in proportion to their separation
+      along the chain. And the chance that they touch falls off as the
+      separation to the power of minus three halves.
+    bullets:
+      - "Distance:  mean R squared grows as s to the power 1"
+      - "Contacts:  P(s) falls as s to the power -3/2"
+      - "If either exponent is off, the model is wrong"
+
+  - title: "The result"
+    say: >
+      Here is the test. On the left, the measured distances follow the dashed
+      prediction. On the right, the contact probability follows its predicted
+      slope once the separation is larger than about ten monomers. Both fitted
+      exponents fall inside the tolerance, so the check passes.
+    image: docs/figures/polymer_scaling.png
+
+  - title: "Run it yourself"
+    say: >
+      To repeat the test, run the validation script with the name of the check.
+      It prints pass or fail, redraws the figure, and updates the numbers in
+      the design document automatically.
+    bullets:
+      - "python validation/run.py polymer_scaling"
+      - "Figure:  docs/figures/polymer_scaling.png"
+      - "Numbers: docs/generated/polymer_scaling.tex"

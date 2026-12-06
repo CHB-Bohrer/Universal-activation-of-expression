@@ -1,0 +1,53 @@
+# docmap.yaml — the single map between code, document sections, and validation checks.
+# When a file matching `code` changes, the listed `section` is stale and the listed
+# `checks` must be re-run. Nothing else gets touched. Keep globs specific.
+
+title: "Polymer Simulation Pipeline: Internal Design and Validation"
+author: "Christopher H. Bohrer"
+
+# Files that never need documenting.
+ignore: ["tutorials/**", "book/**", "STATUS.md", "DECISIONS.md", "*.md", ".github/**", "tools/**", "validation/run.py", "CLAUDE.md", ".gitignore", "**/__init__.py", "*/__init__.py"]
+
+modules:
+  - id: overview
+    section: docs/sections/01_overview.tex
+    code: ["pyproject.toml"]
+    checks: []
+
+  - id: architecture
+    section: docs/sections/02_architecture.tex
+    code: ["src/pipeline.py"]
+    checks: []
+
+  - id: polymer_model
+    section: docs/sections/03_polymer_model.tex
+    code: ["src/polymer/**"]
+    checks: [polymer_scaling]
+
+  - id: analysis_recovery
+    section: docs/sections/04_recovery.tex
+    code: ["src/analysis/**", "src/polymer/**"]
+    checks: [ground_truth_recovery]
+
+  # Research variant: a module can be a question; its `code` is its evidence.
+  - id: questions
+    section: docs/sections/05_questions.tex
+    code: ["analysis/**", "notebooks/**", "results/**"]
+    checks: []
+
+  # Example of a heavy check that needs the GPU: run locally, commit its outputs.
+  # - id: loop_extrusion
+  #   section: docs/sections/04_loop_extrusion.tex
+  #   code: ["src/extrusion/**"]
+  #   checks: [extrusion_contact_map]
+
+checks:
+  polymer_scaling:
+    script: validation/checks/polymer_scaling.py
+    ci: true          # cheap enough to run on GitHub's free runners
+  ground_truth_recovery:
+    script: validation/checks/ground_truth_recovery.py
+    ci: true
+  # extrusion_contact_map:
+  #   script: validation/checks/extrusion_contact_map.py
+  #   ci: false       # GPU only: run on home PC, commit docs/generated + docs/figures

@@ -1,0 +1,32 @@
+\section{Polymer model}\label{sec:polymer}
+% Code: src/polymer/**   Check: polymer_scaling
+
+\subsection{Model}
+The placeholder model is a freely jointed chain of $N$ monomers with unit bond
+length $b$: bond vectors are independent and uniformly distributed on the
+sphere, and positions are their cumulative sum. It will be replaced by an
+OpenMM/\texttt{polychrom} model with excluded volume and loop extrusion.
+
+\subsection{Validation}\label{sec:polymer-validation}
+For an ideal chain, the mean-squared distance between monomers separated by
+$s$ bonds scales as $\langle R^2(s)\rangle = b^2 s^{2\nu}$ with $\nu = 1/2$, and
+the probability that they lie within a cutoff $r_c$ decays as
+$P_c(s)\sim s^{-3/2}$~\cite{rubinstein2003}. We sampled
+\PolymerScalingChains{} chains of $N=\PolymerScalingN$ and fit both exponents
+on log--log axes (Fig.~\ref{fig:polymer-scaling}).
+
+\begin{figure}[h]
+\centering
+\IfFileExists{figures/polymer_scaling.pdf}{\includegraphics[width=\linewidth]{polymer_scaling}}{\fbox{figure not yet generated}}
+\caption{Scaling of the polymer model. \textbf{Left:} internal distances;
+fitted $\nu=\PolymerScalingNu$ (expected $\PolymerScalingNuExpected\pm\PolymerScalingNuTol$).
+\textbf{Right:} contact probability at $r_c=\PolymerScalingCutoff\,b$; fitted
+$\alpha=\PolymerScalingAlpha$ for $s\ge10$ (expected
+$\PolymerScalingAlphaExpected\pm\PolymerScalingAlphaTol$). Result:
+\PolymerScalingStatus.}
+\label{fig:polymer-scaling}
+\end{figure}
+
+\why{Scaling exponents test the model's statistics directly, independent of
+parameters like bond length. If they are wrong, nothing downstream that relies on
+locus distances can be trusted.}
