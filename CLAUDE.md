@@ -1,3 +1,10 @@
+# Universal-activation-of-expression
+
+**Goal:** (to be written by the owner.)
+Repo: `C:\Users\cbohr\Projects\Universal-activation-of-expression` (GitHub CHB-Bohrer/Universal-activation-of-expression).
+Data: `<Dropbox>/Projects/Universal-activation-of-expression/` (`data/`, `results_raw/`), located through `local_paths.yaml` and `tools/paths.py`.
+The code under `src/polymer` and `src/analysis` is the kit's placeholder example until project code replaces it.
+
 <!-- project-kit:core -->
 # Working rules for this repo
 
